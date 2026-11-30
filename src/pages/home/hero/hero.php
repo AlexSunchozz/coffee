@@ -23,7 +23,7 @@ $benefitGroups = [
             </h1>
             <p class="coffee-hero__lead">Доставим кофемашину бесплатно в&nbsp;сервис, отремонтируем и&nbsp;вернем с&nbsp;гарантией до&nbsp;2&nbsp;лет. Ремонт от&nbsp;800&nbsp;₽, цену согласуем до&nbsp;начала работ</p>
         </div>
-        <div class="coffee-hero__actions d-flex flex-wrap justify-content-sm-center align-items-center">
+        <div class="coffee-hero__actions d-flex flex-wrap justify-content-center align-items-center">
             <a class="coffee-hero__cta d-inline-flex align-items-center" href="#courier" data-bs-toggle="modal" data-bs-target="#courier-form" aria-haspopup="dialog">
                 <span>Вызвать курьера</span>
                 <span class="coffee-hero__arrow d-flex align-items-center justify-content-center" aria-hidden="true">
