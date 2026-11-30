@@ -37,4 +37,9 @@
   @container coffee-floating-panels (width < #{$panel-width}) {
     padding-inline: 8px;
   }
+
+  @include media-breakpoint-down(md) {
+    max-width: 100%;
+    width: 100%;
+  }
 }
