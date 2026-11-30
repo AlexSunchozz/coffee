@@ -1,0 +1,57 @@
+html {
+  @media (width < 360px) {
+    font-size: max(calc(128PX / 9), calc(100vw / 22.5));
+  }
+
+  @media (min-width: 1440px) {
+    font-size: calc(100vw / 90);
+  }
+}
+
+body {
+  @include text('body');
+  min-width: 320PX;
+  overflow-wrap: break-word;
+
+  @media (width >= 320px) {
+    min-width: min(320PX, 100%);
+  }
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: $container-width + 2 * nth($container-padding, 4);
+  margin-inline: auto;
+  @include container-padding();
+}
+
+.coffee-section {
+  position: relative;
+}
+
+.coffee-section[id] {
+  scroll-margin-top: calc($action-height + 2 * $spacer);
+}
+
+.coffee-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  fill: currentColor;
+  vertical-align: middle;
+  overflow: visible;
+}
+
+:focus-visible {
+  outline: 2PX solid currentColor;
+  outline-offset: 2PX;
+}

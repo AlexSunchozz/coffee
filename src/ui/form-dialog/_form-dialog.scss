@@ -1,0 +1,85 @@
+.coffee-form-dialog {
+  --bs-modal-width: 600px;
+  --bs-modal-margin: #{nth($container-padding, 1)};
+
+  &--narrow {
+    --bs-modal-width: 500px;
+    --coffee-form-actions-gap: 14px;
+  }
+
+  .modal-dialog {
+    width: calc(100% - 2 * var(--bs-modal-margin));
+    max-width: var(--bs-modal-width);
+    margin-inline: auto;
+  }
+
+  &__content {
+    border: 0;
+    border-radius: 25px;
+    background: map-get($colors, white);
+  }
+
+  &__body {
+    gap: 20px;
+    padding: 40px 24px 24px;
+  }
+
+  &__title {
+    @include text('hero-title');
+    color: #323232;
+    line-height: 1;
+  }
+
+  &__title em {
+    color: map-get($colors, accent);
+    font-family: $font-playfair;
+    font-weight: 500;
+  }
+
+  &--narrow &__title em {
+    display: block;
+  }
+
+  &__lead {
+    @include text('body');
+    color: #18181b;
+    white-space: pre-line;
+  }
+
+  &__close {
+    position: absolute;
+    z-index: 1;
+    inset: 14px 14px auto auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    @include media-breakpoint-down(sm) {
+      inset: 8px 8px auto auto;
+    }
+  }
+
+  &__close img {
+    width: 26px;
+    height: 26px;
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__body {
+      padding: 40px;
+    }
+
+    &__title {
+      font-size: 45px;
+      letter-spacing: -3px;
+    }
+  }
+
+  @include media-breakpoint-up(md) {
+    &:not(&--narrow) &__title em {
+      line-height: 0;
+    }
+  }
+}

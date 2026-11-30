@@ -1,0 +1,18 @@
+.coffee-floating-panels {
+  --coffee-floating-panels-inset: #{nth($container-padding, 1)};
+  container: coffee-floating-panels / inline-size;
+  position: fixed;
+  z-index: $zindex-fixed;
+  // Bootstrap компенсирует полосу прокрутки у полноширинных фиксированных блоков.
+  inset-inline: 0;
+  padding-inline: var(--coffee-floating-panels-inset);
+  bottom: max(var(--coffee-floating-panels-inset), env(safe-area-inset-bottom));
+  align-items: end;
+  pointer-events: none;
+
+  > * { pointer-events: auto; }
+
+  @include media-breakpoint-up(lg) {
+    --coffee-floating-panels-inset: #{nth($container-padding, 3)};
+  }
+}

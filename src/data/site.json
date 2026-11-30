@@ -1,0 +1,22 @@
+{
+  "phone": "+74958435108",
+  "phoneLabel": "+7 (495) 843-51-08",
+  "email": "support@kofeservis-msk.ru",
+  "city": "Москва",
+  "address": "Москва, улица Зои и Александра Космодемьянских, 25/34",
+  "hours": "пн-пт с 11:00 до 20:00",
+  "showMessengers": false,
+  "sections": [
+    { "id": "prices", "label": "Услуги и цены" },
+    { "id": "brands", "label": "Бренды" },
+    { "id": "process", "label": "Как работаем" },
+    { "id": "business", "label": "Для бизнеса" },
+    { "id": "team", "label": "Мастера" },
+    { "id": "reviews", "label": "Отзывы" }
+  ],
+  "legal": [
+    { "path": "privacy", "label": "Политика конфиденциальности" },
+    { "path": "consent", "label": "Согласие на обработку персональных данных" },
+    { "path": "cookie", "label": "Политика в отношении обработки cookie" }
+  ]
+}

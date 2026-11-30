@@ -1,0 +1,106 @@
+.coffee-courier {
+  padding-bottom: $section-space-mobile;
+
+  &__panel {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 24px;
+    overflow: hidden;
+    padding: 24px 16px 0;
+    background: map-get($colors, panel);
+    border-radius: 15px;
+  }
+
+  &__content {
+    gap: 16px;
+    min-width: 0;
+  }
+
+  &__content .coffee-section-heading {
+    gap: 16px;
+  }
+
+  &__content .coffee-section-heading__title em {
+    white-space: nowrap;
+  }
+
+  &__content .coffee-section-heading__lead,
+  &__contacts {
+    @include text('body');
+    color: #18181b;
+  }
+
+  &__contacts { gap: 10px; }
+  &__contacts a { color: inherit; text-decoration: none; font-weight: 700; }
+  &__contacts a:hover { text-decoration: underline; }
+
+  &__portrait {
+    width: min(100%, 566px);
+    height: auto;
+    justify-self: center;
+  }
+
+  @include media-breakpoint-up(md) {
+    &__panel { padding: 32px 24px 0; }
+  }
+
+  @include media-breakpoint-only(md) {
+    &__portrait { width: min(100%, 584px); }
+  }
+
+  @include media-breakpoint-between(md, xl) {
+    &__content .coffee-section-heading__title em { white-space: normal; }
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-bottom: $section-space-desktop;
+
+    &__panel { gap: 32px; padding-inline: 32px; }
+  }
+
+  @include media-breakpoint-up(xl) {
+    padding-top: 20px;
+
+    &__panel {
+      min-height: 497px;
+      overflow: visible;
+      padding: 40px;
+      background: url('../img/home/panel-glow.svg') right top no-repeat, map-get($colors, panel);
+    }
+
+    &__content { max-width: 699px; }
+    &__panel .coffee-form { max-width: 456px; }
+    &__content .coffee-section-heading__title em { display: block; }
+
+    &__portrait {
+      position: absolute;
+      z-index: -1;
+      right: 46px;
+      bottom: 0;
+    }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__panel {
+      grid-template-columns: minmax(0, 568px) minmax(0, 456px);
+      justify-content: space-between;
+      align-items: center;
+      min-height: 331px;
+    }
+
+    &__portrait {
+      right: auto;
+      left: 50%;
+      width: 384px;
+      transform: translateX(-50%);
+    }
+
+    &__content .coffee-section-heading,
+    &__content { gap: 20px; }
+    &__content .coffee-section-heading__lead { max-width: 294px; }
+    &__content .coffee-section-heading__title em { display: inline; }
+  }
+}

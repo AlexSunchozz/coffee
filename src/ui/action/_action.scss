@@ -1,0 +1,49 @@
+.coffee-action {
+  @include text('cta');
+  gap: 15px;
+  min-height: $action-height;
+  padding: 5px 5px 5px 20px;
+  color: #18181b;
+  background: map-get($colors, white);
+  border: 0;
+  border-radius: $pill-radius;
+  text-align: start;
+  text-decoration: none;
+  @include transition(background-color 0.2s ease-in-out, color 0.2s ease-in-out);
+
+  &--accent {
+    color: map-get($colors, white);
+    background: map-get($colors, accent);
+  }
+
+  &:is(:hover, :focus-visible) {
+    color: map-get($colors, white);
+    background: map-get($colors, action-ink);
+  }
+
+  &__arrow {
+    flex: 0 0 35px;
+    height: 35px;
+    border-radius: 50%;
+    color: #18181b;
+    background: #eee;
+    @include transition(background-color 0.2s ease-in-out, color 0.2s ease-in-out);
+  }
+
+  &--accent &__arrow {
+    color: map-get($colors, white);
+    background: #bd8356;
+  }
+
+  &--accent:is(:hover, :focus-visible) &__arrow {
+    color: #18181b;
+    background: #eee;
+  }
+
+  &__arrow-icon {
+    width: 12px;
+    height: 12px;
+    background: currentColor;
+    mask: url('../img/coffee/arrow.svg') center / contain no-repeat;
+  }
+}

@@ -1,0 +1,104 @@
+.coffee-estimate {
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow: hidden;
+    padding: 24px 16px 0;
+    background: map-get($colors, panel);
+    border-radius: 25px;
+  }
+
+  &__main {
+    position: relative;
+    z-index: 1;
+    gap: 24px;
+    min-width: 0;
+  }
+
+  &__main .coffee-section-heading__title em { display: block; }
+
+  &__art,
+  &__art img {
+    display: block;
+    width: 100%;
+  }
+
+  @include media-breakpoint-down(sm) {
+    &__panel { padding-inline: 16px; padding-right: 0px; }
+    &__art { align-self: flex-end;}
+
+    &__main {
+      padding-right: 16px;
+    }
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__panel { padding-inline: 24px; padding-right: 0px; }
+    &__art { align-self: flex-end;}
+
+    &__main {
+      padding-right: 24px;
+    }
+  }
+
+  @include media-breakpoint-between(sm, lg) {
+    &__main .coffee-form { row-gap: 16px; }
+  }
+
+  @include media-breakpoint-only(sm) {
+    &__main .coffee-form .coffee-action { flex-grow: 1; }
+    &__main .coffee-section-heading__title { max-width: 315px; }
+  }
+
+  @include media-breakpoint-up(md) {
+    &__panel { padding-top: 32px; padding-right: 0px; }
+
+    &__art { max-width: 656px; align-self: flex-end;}
+
+    &__main {
+      padding-right: 24px;
+    }
+
+    &__main .coffee-section-heading__title {
+      letter-spacing: -1px;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__panel {
+      min-height: 613px;
+      padding: 40px;
+      background: url('../img/home/panel-glow.svg') right top no-repeat, map-get($colors, panel);
+    }
+
+    &__main { max-width: 603px; }
+    &__main .coffee-form { max-width: 510px; }
+    &__main .coffee-section-heading__lead { max-width: 404px; }
+    &__main .coffee-section-heading { gap: 16px; }
+    &__main .coffee-section-heading__title { letter-spacing: -4px; }
+
+    &__art {
+      position: absolute;
+      inset: 0 auto 0 550px;
+      width: 810px;
+      max-width: none;
+    }
+
+    &__art img {
+      height: 100%;
+      object-fit: contain;
+      object-position: right bottom;
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__main .coffee-section-heading { gap: 24px; }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__main,
+    &__main .coffee-section-heading { gap: 20px; }
+  }
+}

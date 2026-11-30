@@ -1,0 +1,5 @@
+{
+    "php.validate.enable": true,
+    "php.validate.executablePath": "./.tools/php/php.exe",
+    "php.validate.run": "onSave"
+}

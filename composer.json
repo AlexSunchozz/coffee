@@ -1,0 +1,17 @@
+{
+  "name": "coffee/php-starter",
+  "type": "project",
+  "require": {
+    "php": "^8.0.16",
+    "ext-curl": "*",
+    "ext-mbstring": "*",
+    "ext-openssl": "*",
+    "phpmailer/phpmailer": "^7.0"
+  },
+  "config": {
+    "platform": {
+      "php": "8.0.16"
+    },
+    "sort-packages": true
+  }
+}

@@ -1,0 +1,98 @@
+.coffee-messengers {
+  gap: 10px;
+  flex-shrink: 0;
+
+  &--hero,
+  &--header {
+    min-height: $action-height;
+    padding: 10px;
+    border-radius: $pill-radius;
+  }
+
+  &--hero {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(2.5px);
+  }
+
+  &--header {
+    min-width: 114px;
+    justify-content: center;
+    background: rgba(251, 247, 242, 0.06);
+    box-shadow: inset 0 0 0 1PX map-get($colors, light-border);
+    backdrop-filter: blur(8.15px);
+  }
+
+  &--form {
+    width: fit-content;
+    min-height: $action-height;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: $pill-radius;
+  }
+
+  &--dialog {
+    min-height: $action-height;
+    padding-inline: 10px;
+    border-radius: $pill-radius;
+    background: rgba(148, 148, 148, 0.06);
+    box-shadow: inset 0 0 0 1PX rgba(235, 227, 216, 0.15);
+  }
+
+  &__icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    overflow: hidden;
+  }
+
+  &__icon img {
+    position: absolute;
+    max-width: none;
+  }
+
+  &__hover {
+    opacity: 0;
+  }
+
+  @media (hover: hover) {
+    &__default,
+    &__hover {
+      @include transition(opacity 0.2s ease-in-out);
+    }
+
+    &__icon:hover &__default {
+      opacity: 0;
+    }
+
+    &__icon:hover &__hover {
+      opacity: 1;
+    }
+  }
+
+  &__telegram {
+    inset: 0 auto auto 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  &__max {
+    top: 2px;
+    left: 1px;
+    width: 21px;
+    height: 21px;
+  }
+
+  &__max-detail {
+    top: -348px;
+    left: -347px;
+    width: 720px;
+    height: 720px;
+  }
+
+  &__whatsapp {
+    top: 8.33%;
+    left: 8.68%;
+    width: 82.99%;
+    height: 82.66%;
+  }
+}

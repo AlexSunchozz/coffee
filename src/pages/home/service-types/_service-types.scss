@@ -1,0 +1,108 @@
+.coffee-service-types {
+  @include section-space(padding-block);
+
+  &__inner {
+    gap: $section-heading-gap-mobile;
+    max-width: none;
+  }
+
+  &__inner > .coffee-section-heading {
+    max-width: 667px;
+    margin-inline: auto;
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 260px;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: $photo-card-radius;
+    scroll-snap-align: start;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    &__list { grid-auto-rows: auto 1fr; }
+
+    &__item {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  &__photo {
+    position: relative;
+  }
+
+  &__photo > img {
+    width: 100%;
+  }
+
+  &__icon {
+    position: absolute;
+    inset: 20px auto auto 20px;
+    width: 35px;
+    height: 35px;
+    border: 1PX solid map-get($colors, light-border);
+    border-radius: 8px;
+    background: rgba(40, 40, 40, 0.28);
+    backdrop-filter: blur(2.7px);
+  }
+
+  &__body {
+    position: relative;
+    gap: 8px;
+    margin-block-start: -$photo-card-radius;
+    padding: $card-padding-desktop;
+    border-radius: $photo-card-radius;
+    color: #1d1d1d;
+    background: map-get($colors, surface);
+  }
+
+  @include media-breakpoint-down(md) {
+    &__list { @include scroll-track-edges(nth($container-padding, 1)); }
+  }
+
+  @include media-breakpoint-only(md) {
+    &__list { @include scroll-track-edges(nth($container-padding, 2)); }
+  }
+
+  @include media-breakpoint-up(md) {
+    &__list {
+      grid-auto-columns: 280px;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__inner {
+      gap: $section-heading-gap-desktop;
+    }
+
+    &__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      overflow: visible;
+    }
+
+    &__body {
+      gap: 13px;
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

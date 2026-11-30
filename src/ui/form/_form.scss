@@ -1,0 +1,198 @@
+.coffee-form {
+  --coffee-form-gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--coffee-form-gap);
+
+  &__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--coffee-form-gap);
+  }
+
+  &__field,
+  &__choice {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  &__choice {
+    flex-wrap: wrap;
+    gap: var(--coffee-form-gap);
+  }
+
+  &__field input,
+  &__field textarea,
+  &__option {
+    @include text('copy');
+    width: 100%;
+    min-height: 45px;
+    padding: 8px 16px;
+    border: 1PX solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    background: map-get($colors, white);
+    color: map-get($colors, action-ink);
+  }
+
+  &__field input::placeholder,
+  &__field textarea::placeholder {
+    color: rgba(28, 28, 28, 0.35);
+  }
+
+  &__field textarea {
+    display: block;
+    min-height: 45px;
+    resize: vertical;
+  }
+
+  &__option {
+    flex: 1 1 215px;
+    gap: 6px;
+  }
+
+  &__option input {
+    flex-shrink: 0;
+    accent-color: map-get($colors, accent);
+  }
+
+  &__actions {
+    gap: var(--coffee-form-gap);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__consent {
+    @include text('caption');
+    color: rgba(28, 28, 28, 0.65);
+  }
+
+  &__consent-row {
+    gap: 7px;
+  }
+
+  &__consent a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  &__checkbox {
+    flex-shrink: 0;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    appearance: none;
+    border: 1PX solid map-get($colors, accent);
+    border-radius: 0;
+    background-color: transparent;
+    cursor: pointer;
+
+    &:checked {
+      background: map-get($colors, accent)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='m2 5 2 2 4-4' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+    }
+
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
+  }
+
+  &__status {
+    @include text('copy');
+    color: map-get($colors, action-ink);
+  }
+
+  &__status:empty {
+    display: none;
+  }
+
+  &--estimate .coffee-action {
+    min-width: min(100%, 294px);
+    gap: 8px;
+  }
+
+  &--estimate .coffee-form__consent {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  &--estimate .coffee-form__actions {
+    row-gap: 16px;
+  }
+
+  &--estimate .coffee-messengers {
+    min-width: 78px;
+  }
+
+  &--courier .coffee-action {
+    gap: 17px;
+    min-width: 182px;
+  }
+
+  &--courier .coffee-form__actions {
+    gap: 15px;
+  }
+
+  @include media-breakpoint-down(sm) {
+    &__actions .coffee-action {
+      width: 100%;
+    }
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__field--half {
+      grid-column: auto;
+    }
+
+    &--courier .coffee-form__consent {
+      flex: 1 1 180px;
+    }
+
+    &--estimate .coffee-form__option {
+      padding-inline: 10px;
+      font-size: 14px;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &--estimate {
+      --coffee-form-gap: 15px;
+    }
+
+    &--estimate .coffee-form__consent-row {
+      max-width: 339px;
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &--courier {
+      --coffee-form-gap: 15px;
+    }
+  }
+
+  &--dialog {
+    --coffee-form-gap: 15px;
+
+    .coffee-form__field input {
+      border-color: transparent;
+      background: #fafafa;
+    }
+
+    .coffee-form__actions {
+      column-gap: var(--coffee-form-actions-gap, 10px);
+    }
+
+    .coffee-form__consent {
+      order: -1;
+      flex-basis: 100%;
+    }
+
+    .coffee-form__consent-row {
+      max-width: 339px;
+    }
+
+    .coffee-action {
+      flex: 1 1 160px;
+    }
+  }
+}

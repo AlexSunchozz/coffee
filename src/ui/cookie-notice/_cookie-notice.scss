@@ -1,0 +1,39 @@
+.coffee-cookie-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 600px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 16px;
+  border-radius: 25px;
+  color: #18181b;
+  background: map-get($colors, white);
+
+  &__text {
+    flex: 1 1 349px;
+    max-width: 349px;
+    min-width: 0;
+    letter-spacing: -0.04375em;
+  }
+
+  &__text a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-skip-ink: none;
+    text-underline-position: from-font;
+  }
+
+  > .coffee-action {
+    flex: 0 0 124px;
+    gap: 14px;
+    margin-inline-start: auto;
+    letter-spacing: -0.05em;
+  }
+
+  @include media-breakpoint-up(md) {
+    padding: 37px 40px;
+  }
+}

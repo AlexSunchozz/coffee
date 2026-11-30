@@ -1,0 +1,16 @@
+@each $name, $_ in $type {
+  $class: if($name == 'btn', 'btn-text', $name);
+  .#{$coffee-prefix}-#{$class} {
+    @include text($name);
+  }
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+@each $name, $value in $colors {
+  .#{$coffee-prefix}-color-#{$name} {
+    color: $value;
+  }
+}

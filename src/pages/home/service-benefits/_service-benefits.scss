@@ -1,0 +1,62 @@
+.coffee-service-benefits {
+  &__inner {
+    position: relative;
+    display: grid;
+    gap: 8px;
+    max-width: none;
+    padding-top: 48px;
+  }
+
+  &__group {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 8px;
+  }
+
+  &__group .coffee-feature-card {
+    min-height: 161px;
+  }
+
+  &__scene {
+    width: min(100%, 558.373px);
+    margin: 8px auto 0;
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @include media-breakpoint-down(lg) {
+    &__group--bottom .coffee-feature-card { min-height: 0; }
+  }
+
+  @include media-breakpoint-between(sm, lg) {
+    &__group--bottom .coffee-feature-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__inner {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-block: 70px;
+    }
+    &__group { grid-template-columns: minmax(0, 1fr); }
+    &__group--right { grid-column: 3; }
+    &__group--bottom { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    &__group .coffee-feature-card { min-height: 165px; }
+    &__scene {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      margin: 0;
+      transform: translateX(-50%);
+    }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__inner { grid-template-columns: 328px minmax(0, 1fr) 328px; padding-top: 138px; gap: 10px; }
+    &__group { gap: 10px; }
+    &__group--bottom { width: min(100%, 1004px); justify-self: center; }
+    &__scene { top: 86px; width: 788px; }
+  }
+}

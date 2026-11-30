@@ -1,0 +1,68 @@
+@mixin _type-props($style) {
+  font-size: nth($style, 1);
+  line-height: nth($style, 2);
+  letter-spacing: nth($style, 3);
+  font-weight: nth($style, 4);
+}
+
+@mixin text($name) {
+  @if not map-has-key($type, $name) {
+    @error 'Не заполнен токен типографики: #{$name}';
+  }
+
+  @include _type-props(map-get($type, $name));
+
+  @if map-has-key($type-steps, $name) {
+    @each $breakpoint, $properties in map-get($type-steps, $name) {
+      @include media-breakpoint-up($breakpoint) {
+        @each $property, $value in $properties {
+          #{$property}: $value;
+        }
+      }
+    }
+  }
+}
+
+@mixin desktop($prop, $value, $mq: true) {
+  @if $mq {
+    @include media-breakpoint-up(xl) {
+      #{$prop}: $value !important;
+    }
+  } @else {
+    #{$prop}: $value !important;
+  }
+}
+
+@mixin section-space($prop: padding-top) {
+  #{$prop}: $section-space-mobile;
+
+  @include media-breakpoint-up(lg) {
+    #{$prop}: $section-space-desktop;
+  }
+}
+
+@mixin container-padding() {
+  padding-inline: nth($container-padding, 1);
+
+  @include media-breakpoint-up(md) {
+    padding-inline: nth($container-padding, 2);
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-inline: nth($container-padding, 3);
+  }
+
+  @include media-breakpoint-up(xxl) {
+    padding-inline: nth($container-padding, 4);
+  }
+}
+
+@mixin scroll-track-edges($gutter) {
+  margin-inline: -$gutter;
+  padding-inline: $gutter;
+  scroll-padding-inline: $gutter;
+
+  &:focus-visible {
+    outline-offset: -2PX;
+  }
+}

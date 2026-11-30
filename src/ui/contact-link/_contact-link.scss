@@ -1,0 +1,17 @@
+.coffee-contact-link {
+  @include text('contact-button');
+  min-width: 102px;
+  min-height: $action-height;
+  padding: 13px 18px;
+  border-radius: $pill-radius;
+  background: map-get($colors, white);
+  color: map-get($colors, action-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  @include transition(background-color 0.2s ease-in-out, color 0.2s ease-in-out);
+
+  &:is(:hover, :focus-visible) {
+    background: map-get($colors, action-ink);
+    color: map-get($colors, white);
+  }
+}

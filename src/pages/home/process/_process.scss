@@ -1,0 +1,182 @@
+.coffee-process {
+  @include section-space;
+
+  &__inner {
+    gap: $section-heading-gap-mobile;
+    max-width: none;
+  }
+
+  &__inner > .coffee-section-heading {
+    max-width: 708px;
+  }
+
+  &__steps {
+    --coffee-process-step-gap: 16px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 240px;
+    gap: var(--coffee-process-step-gap);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  &__step {
+    gap: 16px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  &__number {
+    width: 35px;
+    height: 35px;
+    border-radius: 7.778px;
+    color: map-get($colors, accent);
+    background: map-get($colors, surface);
+    backdrop-filter: blur(2.7px);
+  }
+
+  &__line {
+    position: relative;
+    height: 7px;
+  }
+
+  &__line::before {
+    position: absolute;
+    inset: 3px 0 auto;
+    height: 1PX;
+    background: #eee;
+    content: '';
+  }
+
+  &__step:not(:last-child) &__line::before {
+    inset-inline-end: calc(-1 * var(--coffee-process-step-gap));
+  }
+
+  &__line img {
+    position: relative;
+    display: block;
+    width: 7px;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  &__text {
+    gap: 8px;
+    color: #1d1d1d;
+  }
+
+  &__copy strong {
+    font-weight: 700;
+  }
+
+  &__banner {
+    position: relative;
+    isolation: isolate;
+    gap: 32px;
+    min-height: 403px;
+    overflow: hidden;
+    padding: 24px 16px;
+    color: map-get($colors, white);
+    background: map-get($colors, coffee);
+    border-radius: 25px;
+  }
+
+  &__photo {
+    position: absolute;
+    // Обрезаем прозрачные поля WebP по границе баннера.
+    inset: -8px;
+    z-index: -1;
+  }
+
+  &__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  &__statistics {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__courier {
+    gap: 10px;
+    align-self: flex-start;
+    padding: 10px;
+    border-radius: 8px;
+    color: #18181b;
+    background: map-get($colors, white);
+    text-decoration: none;
+  }
+
+  &__courier:hover {
+    text-decoration: underline;
+  }
+
+  &__courier-label {
+    color: rgba(24, 24, 27, 0.65);
+  }
+
+  &__phone {
+    @include text('body');
+    font-weight: 500;
+  }
+
+  &__phone-icon {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 6px;
+    background: map-get($colors, accent);
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__steps { --coffee-process-step-gap: 24px; }
+    &__banner { min-height: 350px; padding: 24px; }
+    &__statistics { flex-direction: row; }
+    &__photo img { object-position: center; }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__steps {
+      @include scroll-track-edges(nth($container-padding, 1));
+      min-height: 203px;
+    }
+  }
+
+  @include media-breakpoint-between(sm, lg) {
+    &__inner .coffee-section-heading__title em { display: block; }
+  }
+
+  @include media-breakpoint-only(md) {
+    &__steps { @include scroll-track-edges(nth($container-padding, 2)); }
+  }
+
+  @include media-breakpoint-up(md) {
+    &__steps { grid-auto-columns: 260px; }
+    &__banner { min-height: 482px; padding: 32px 24px; }
+    &__statistics { gap: 50px; }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__inner { gap: $section-heading-gap-desktop; }
+    &__steps {
+      --coffee-process-step-gap: 24px;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+    &__text { gap: 13px; }
+    &__banner { min-height: 500px; padding: 40px; }
+    &__photo img { object-position: left center; }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__inner { padding-inline: 32px; }
+    &__steps { --coffee-process-step-gap: 103px; grid-template-columns: 332fr 226fr 272fr 221fr; }
+  }
+}

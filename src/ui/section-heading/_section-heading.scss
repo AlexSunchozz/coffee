@@ -1,0 +1,45 @@
+.coffee-section-heading {
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+
+  &--left {
+    align-items: flex-start;
+    text-align: start;
+  }
+
+  &__title {
+    color: #323232;
+  }
+
+  &__title em {
+    color: map-get($colors, accent);
+    font-family: $font-playfair;
+    font-weight: 500;
+  }
+
+  &__lead {
+    color: #18181b;
+  }
+
+  &--light &__title,
+  &--light &__lead {
+    color: map-get($colors, white);
+  }
+
+  &--light &__title em {
+    color: rgba(255, 255, 255, 0.59);
+  }
+
+  @include media-breakpoint-up(md) {
+    gap: 16px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    gap: 24px;
+  }
+
+  @include media-breakpoint-up(xxl) {
+    gap: 20px;
+  }
+}

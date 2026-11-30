@@ -1,0 +1,69 @@
+.coffee-brand-strip {
+  --coffee-brand-strip-gap: 35px;
+  overflow: hidden;
+  padding-top: 48px;
+
+  &__track {
+    width: max-content;
+    animation: coffee-brand-strip-scroll 30s linear infinite;
+  }
+
+  &:hover &__track {
+    animation-play-state: paused;
+  }
+
+  &__list {
+    gap: var(--coffee-brand-strip-gap);
+    padding-inline-end: var(--coffee-brand-strip-gap);
+  }
+
+  &__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  $logo-widths: (
+    logo-delonghi: 78.853px, logo-saeco: 118.294px, logo-philips: 92.459px,
+    logo-bosch: 146.761px, logo-nivona: 97.822px, logo-melitta: 75.417px,
+    logo-siemens-detail: 111.495px, logo-gaggia: 87.021px, logo-krups: 104.017px
+  );
+  @each $logo, $width in $logo-widths {
+    &__item--#{$logo} {
+      width: $width;
+    }
+  }
+
+  &__item--logo-philips img {
+    transform: scaleY(-1);
+    mask: url('../img/home/logo-philips-mask.svg') -52.101px -51.62px / 194.695px 138.012px no-repeat;
+  }
+
+  &__item--logo-gaggia img {
+    transform: scaleY(-1);
+  }
+
+  &__item--logo-delonghi img {
+    opacity: 0.46;
+  }
+
+  @include media-breakpoint-up(md) {
+    --coffee-brand-strip-gap: 32px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-block: 64px 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    overflow-x: auto;
+
+    &__track {
+      animation: none;
+    }
+  }
+}
+
+@keyframes coffee-brand-strip-scroll {
+  to { transform: translateX(-50%); }
+}

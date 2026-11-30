@@ -1,0 +1,32 @@
+{
+  "name": "coffee-php",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Компонентный PHP-проект Coffee",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "gulp",
+    "build": "gulp build",
+    "build:pages": "node scripts/prepare-github-pages.mjs",
+    "preview": "gulp preview"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.6.2",
+    "browser-sync": "^3.0.4",
+    "del": "^9.0.1",
+    "esbuild": "^0.28.2",
+    "gulp": "^5.0.1",
+    "gulp-postcss": "^10.0.0",
+    "gulp-sass": "^6.0.1",
+    "gulp-svg-sprite": "^2.0.3",
+    "postcss": "^8.5.32",
+    "postcss-pxtorem": "^6.1.0",
+    "prettier": "^3.9.10",
+    "sass": "^1.107.1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "swiper": "^11.2.10"
+  }
+}

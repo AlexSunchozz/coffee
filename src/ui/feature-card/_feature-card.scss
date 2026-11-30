@@ -1,0 +1,46 @@
+.coffee-feature-card {
+  gap: 16px;
+  min-width: 0;
+  padding: $card-padding-mobile;
+  color: #1d1d1d;
+  background: map-get($colors, surface);
+  border-radius: 15px;
+
+  &--light {
+    color: map-get($colors, white);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(6.45px);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1PX solid rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
+  }
+
+  &--light &__icon {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  &__icon img {
+    width: 18.667px;
+    height: 18.667px;
+    object-fit: contain;
+  }
+
+  &__content {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  @include media-breakpoint-up(lg) {
+    gap: 10px;
+    padding: $card-padding-desktop;
+
+    &__content {
+      gap: 10px;
+    }
+  }
+}

@@ -1,0 +1,168 @@
+.coffee-repair-prices {
+  @include section-space;
+  padding-bottom: 32px;
+
+  &__inner {
+    gap: $section-heading-gap-mobile;
+    max-width: none;
+  }
+
+  &__inner > .coffee-section-heading {
+    max-width: 800px;
+  }
+
+  &__body {
+    width: 100%;
+    gap: 16px;
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 260px;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+
+  &__note {
+    color: rgba(29, 29, 29, 0.6);
+    text-align: center;
+  }
+
+  @include media-breakpoint-down(md) {
+    &__list { @include scroll-track-edges(nth($container-padding, 1)); }
+  }
+
+  @include media-breakpoint-up(md) {
+    &__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__inner { gap: $section-heading-gap-desktop; }
+    &__body { gap: 24px; }
+    &__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    &__note { text-align: start; }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__inner { gap: 50px; }
+  }
+}
+
+.coffee-repair-card {
+  gap: 16px;
+  min-height: 135px;
+  min-width: 0;
+  padding: $card-padding-mobile;
+  color: #1d1d1d;
+  background: map-get($colors, surface);
+  border-radius: 15px;
+  scroll-snap-align: start;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1PX solid rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
+  }
+
+  &__icon img {
+    width: 18.667px;
+    height: 18.667px;
+    object-fit: contain;
+  }
+
+  &__links {
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  &__links button {
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    text-align: start;
+  }
+
+  &__links .coffee-repair-card__details {
+    color: rgba(29, 29, 29, 0.4);
+  }
+
+  &__links button:hover {
+    text-decoration: underline;
+  }
+
+  @include media-breakpoint-down(md) {
+    min-height: 179px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    gap: 20px;
+    min-height: 195px;
+    padding: $card-padding-desktop;
+  }
+
+  @include media-breakpoint-up(xxl) {
+    min-height: 151px;
+
+    &__links { gap: 12px; }
+  }
+}
+
+.coffee-repair-modal {
+  --bs-modal-width: 328px;
+  --bs-modal-margin: #{nth($container-padding, 1)};
+
+  .modal-dialog {
+    width: calc(100% - 2 * var(--bs-modal-margin));
+    max-width: var(--bs-modal-width);
+    margin-inline: auto;
+  }
+
+  &__content {
+    gap: 20px;
+    padding: 20px;
+    border: 0;
+    border-radius: 15px;
+    color: #1d1d1d;
+    background: map-get($colors, white);
+  }
+
+  &__title {
+    font-weight: 500;
+  }
+
+  &__close {
+    position: absolute;
+    inset: 2px 2px auto auto;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    &:focus-visible {
+      outline-offset: -2PX;
+    }
+  }
+
+  &__close img {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__copy {
+    max-width: 281px;
+    margin: 0;
+    padding: 0;
+    white-space: pre-line;
+  }
+}

@@ -1,0 +1,134 @@
+.coffee-brands {
+  overflow: hidden;
+  background: map-get($colors, panel);
+  border-radius: 25px;
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    gap: 16px;
+    padding-top: 24px;
+  }
+
+  &__header .coffee-section-heading {
+    max-width: 779px;
+  }
+
+  &__tabs {
+    gap: 4px;
+  }
+
+  &__tab {
+    @include text('tab');
+    min-height: 26px;
+    padding: 6px 12px;
+    border: 0;
+    border-radius: $pill-radius;
+    color: map-get($colors, action-ink);
+    background: rgba(255, 255, 255, 0.35);
+    @include transition(background-color 0.2s ease-in-out, color 0.2s ease-in-out);
+  }
+
+  &__tab.active {
+    @include text('tab-active');
+    color: map-get($colors, white);
+    background: map-get($colors, accent);
+  }
+
+  &__media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  &__media::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 55%;
+    background: linear-gradient(to bottom, transparent, map-get($colors, panel));
+    pointer-events: none;
+    content: '';
+  }
+
+  &__media .tab-pane {
+    position: relative;
+  }
+
+  &__media .tab-pane:focus-visible {
+    outline-offset: -4px;
+  }
+
+  &__logos {
+    position: absolute;
+    inset: 0 0 auto;
+    gap: 16px;
+  }
+
+  &__row {
+    width: max-content;
+    gap: 16px;
+    animation: coffee-brand-strip-scroll 30s linear infinite;
+  }
+
+  &__row + &__row {
+    animation-direction: reverse;
+  }
+
+  &__row img {
+    width: 139px;
+    height: 25px;
+    object-fit: contain;
+  }
+
+  &__machine {
+    display: block;
+    width: calc(100% - 2 * #{nth($container-padding, 1)});
+    height: auto;
+    margin-inline: auto;
+    aspect-ratio: 940 / 528;
+    object-fit: cover;
+    object-position: center 13.51%;
+  }
+
+  @include media-breakpoint-down(sm) {
+    &__header { margin-bottom: 24px; }
+    &__header .coffee-section-heading__title em { display: block; }
+    &__tabs { max-width: 202px; }
+  }
+
+  @include media-breakpoint-up(sm) {
+    &__tabs { gap: 5px; }
+    &__tab { min-height: 29px; }
+    &__row img { height: 37px; }
+  }
+
+  @include media-breakpoint-up(md) {
+    &__header { gap: 24px; padding-top: 48px; }
+    &__tab { min-height: 35px; }
+    &__machine { width: calc(100% - 2 * #{nth($container-padding, 2)}); }
+  }
+
+  @include media-breakpoint-between(sm, lg) {
+    &__header .coffee-section-heading__title em { display: block; }
+  }
+
+  @include media-breakpoint-up(lg) {
+    background:
+      url('../img/home/brand-glow.svg') left top no-repeat,
+      map-get($colors, panel);
+
+    &__header { gap: 32px; padding-top: 60px; }
+    &__logos { top: 47px; gap: 30px; }
+    &__row { gap: 83px; }
+    &__row img { width: 262px; height: 54px; }
+    &__machine { width: min(100%, 940px); }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__header { gap: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__row { animation: none; }
+  }
+}

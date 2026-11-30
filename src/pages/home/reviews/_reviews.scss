@@ -1,0 +1,113 @@
+.coffee-reviews {
+  padding-bottom: $section-space-mobile;
+
+  &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    max-width: none;
+  }
+
+  &__inner > .coffee-section-heading {
+    margin-bottom: 8px;
+  }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(100%, 328px);
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  @media (any-pointer: fine) {
+    &__list { cursor: grab; }
+  }
+
+  &__list.is-dragging {
+    cursor: grabbing;
+    scroll-snap-type: none;
+  }
+
+  &__controls { gap: 10px; }
+
+  &__arrow {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 1PX solid rgba(0, 0, 0, 0.07);
+    border-radius: 8px;
+    color: inherit;
+    background: map-get($colors, white);
+  }
+
+  &__arrow[aria-disabled='true'] { opacity: 0.45; }
+  &__arrow:last-child img { transform: rotate(180deg); }
+
+  @include media-breakpoint-down(sm) {
+    &__controls { justify-content: center; }
+  }
+
+  @include media-breakpoint-down(md) {
+    &__list { @include scroll-track-edges(nth($container-padding, 1)); }
+  }
+
+  @include media-breakpoint-only(md) {
+    &__list { @include scroll-track-edges(nth($container-padding, 2)); }
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-block: $section-space-desktop;
+
+    &__inner { row-gap: 24px; }
+    &__inner > .coffee-section-heading { margin-bottom: 18px; }
+    &__list { grid-auto-columns: 329px; gap: 16px; }
+  }
+
+  @include media-breakpoint-between(lg, xxl) {
+    &__list { @include scroll-track-edges(nth($container-padding, 3)); }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__inner {
+      grid-template-columns: minmax(0, 647px) minmax(0, 674px);
+      justify-content: space-between;
+      align-items: start;
+      row-gap: 40px;
+    }
+
+    &__inner > .coffee-section-heading { margin-bottom: 0; }
+    &__list { grid-area: 1 / 2 / span 2; }
+    &__controls { grid-area: 2 / 1; }
+  }
+}
+
+.coffee-review-card {
+  gap: 20px;
+  min-height: 306px;
+  min-width: 0;
+  padding: $card-padding-desktop;
+  border-radius: 15px;
+  color: #1d1d1d;
+  background: map-get($colors, surface);
+  scroll-snap-align: start;
+
+  > div { gap: 10px; }
+
+  &__label {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 60px;
+    min-height: 25px;
+    padding-inline: 8px;
+    border: 1PX solid rgba(0, 0, 0, 0.07);
+    border-radius: 6px;
+  }
+
+  @include media-breakpoint-up(lg) {
+    min-height: 318px;
+  }
+}

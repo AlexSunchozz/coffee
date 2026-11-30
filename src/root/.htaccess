@@ -1,0 +1,20 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+RewriteEngine On
+
+RewriteRule "(^|/)\." - [F,END]
+RewriteRule "^(?:app|bootstrap\.php)(?:/|$)" - [F,END,NC]
+RewriteRule "^api/send\.php$" - [END]
+RewriteRule "^index\.php$" - [END]
+RewriteRule "^(?:css/[\w/-]+\.(?:css)|js/[\w/-]+\.js|img/[\w./-]+\.(?:svg|webp|avif|png|jpe?g|gif|ico)|fonts/[\w./-]+\.woff2|favicon\.ico|site\.webmanifest)$" - [END,NC]
+RewriteRule ^ index.php [END]
+
+<Files "send.php">
+    LimitRequestBody 32768
+</Files>
+
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_value post_max_size 32K
+    php_flag file_uploads Off
+</IfModule>

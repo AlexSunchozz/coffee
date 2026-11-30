@@ -1,0 +1,92 @@
+.coffee-team {
+  @include section-space(padding-block);
+
+  &__inner {
+    gap: $section-heading-gap-mobile;
+    max-width: none;
+  }
+
+  &__inner .coffee-section-heading { max-width: 871px; margin-inline: auto; }
+
+  &__list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 280px;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  &__card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: $photo-card-radius;
+    scroll-snap-align: start;
+  }
+
+  @supports (grid-template-rows: subgrid) {
+    &__list { grid-auto-rows: auto 1fr; }
+
+    &__card {
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
+
+  &__card > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 82 / 75;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  &__body {
+    position: relative;
+    gap: 16px;
+    margin-block-start: -$photo-card-radius;
+    padding: $card-padding-mobile;
+    border-radius: $photo-card-radius;
+    color: #1d1d1d;
+    background: map-get($colors, surface);
+  }
+
+  &__identity {
+    gap: 5px;
+    min-width: 0;
+  }
+
+  &__identity p {
+    color: rgba(29, 29, 29, 0.55);
+  }
+
+  @include media-breakpoint-only(md) {
+    &__inner { padding-inline: 16px; }
+  }
+
+  @include media-breakpoint-down(lg) {
+    &__list { @include scroll-track-edges(nth($container-padding, 1)); }
+  }
+
+  @include media-breakpoint-up(lg) {
+    &__inner { gap: $section-heading-gap-desktop; }
+    &__list { gap: 16px; }
+    &__body { gap: 20px; padding: $card-padding-desktop;}
+  }
+
+  @include media-breakpoint-only(lg) {
+    &__list { @include scroll-track-edges(nth($container-padding, 3)); }
+  }
+
+  @include media-breakpoint-up(xl) {
+    &__list { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    &__inner { gap: 40px; }
+  }
+}

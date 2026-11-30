@@ -1,0 +1,72 @@
+$coffee-prefix: 'coffee';
+
+$font-manrope: Manrope, Arial, sans-serif;
+$font-playfair: 'Playfair Display', Georgia, serif;
+$font-inter: Inter, Arial, sans-serif;
+$font-inter-tight: 'Inter Tight', Arial, sans-serif;
+$font-family-base: $font-manrope;
+
+$colors: (
+  coffee: #846347,
+  white: #fff,
+  dark: #0a0c1a,
+  action-ink: #1c1c1c,
+  accent: #ad7950,
+  surface: #f6f6f6,
+  panel: #e5d7ce,
+  light-muted: rgba(255, 255, 255, 0.6),
+  light-border: rgba(235, 227, 216, 0.15),
+);
+
+// Мобильный кортеж: размер, высота строки, трекинг и вес.
+$type: (
+  hero-title: (30px, 1.1, -2px, 600),
+  section-title: (24px, 1.1, -1px, 600),
+  statistic: (42px, 1.1, -2px, 600),
+  card-title: (16px, 1.2, -0.7px, 600),
+  lead: (14px, 1.4, -0.7px, 400),
+  lead-plain: (14px, 1.4, 0, 400),
+  body: (16px, 1.4, -0.7px, 400),
+  copy: (14px, 1.2, -0.7px, 400),
+  card-copy: (14px, 1.2, -0.7px, 300),
+  hero-card-copy: (14px, 1.3, -0.7px, 400),
+  caption: (12px, 1.2, -0.7px, 400),
+  role-caption: (12px, 1.2, -0.7px, 500),
+  review-caption: (12px, 1.2, -0.7px, 300),
+  cta: (14px, 1.4, -0.7px, 500),
+  contact-button: (14px, normal, -0.7px, 500),
+  nav-link: (14px, normal, -0.7px, 400),
+  menu-link: (18px, 25px, -0.7px, 400),
+  nav-heading: (14px, normal, -0.7px, 600),
+  tab: (12px, 1.2, 0, 400),
+  tab-active: (12px, 1.2, 0, 500),
+  city: (12px, normal, -0.7px, 500),
+  schedule: (10px, normal, -0.7px, 500),
+  location: (12px, 1.4, -0.7px, 500),
+  footer-note: (12px, normal, -0.7px, 500),
+  credit: (12px, 1.3, 0, 400),
+);
+
+$type-steps: (
+  hero-title: (md: (font-size: 55px, line-height: 1, letter-spacing: -4px)),
+  section-title: (md: (font-size: 42px, letter-spacing: -2px), lg: (font-size: 55px, letter-spacing: -4px)),
+  statistic: (md: (font-size: 55px, letter-spacing: -4px)),
+  lead: (md: (font-size: 16px)),
+  lead-plain: (md: (font-size: 16px, letter-spacing: -0.7px)),
+  tab: (sm: (font-size: 14px, letter-spacing: -0.7px)),
+  tab-active: (sm: (font-size: 14px, letter-spacing: -0.7px)),
+  city: (md: (font-size: 14px)),
+);
+
+$container-width: 1360px;
+$container-padding: (16px, 24px, 32px, 40px);
+$section-space-mobile: 48px;
+$section-space-desktop: 70px;
+$section-heading-gap-mobile: 24px;
+$section-heading-gap-desktop: 42px;
+$card-padding-mobile: 16px;
+$card-padding-desktop: 20px;
+$card-radius: 10px;
+$photo-card-radius: 15px;
+$pill-radius: 300px;
+$action-height: 45px;

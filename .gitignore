@@ -1,0 +1,11 @@
+/node_modules/
+/vendor/
+/dist/
+/pages-demo/
+/.tools/
+/var/
+.env
+.env.*
+!.env.example
+AGENTS.md
+CLAUDE.md
