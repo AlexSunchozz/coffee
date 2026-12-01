@@ -8,10 +8,6 @@ $categories = [
     'grinders' => 'Кофемолки',
 ];
 $firstCategory = array_key_first($categories);
-$rows = [
-    ['brand-saeco.svg', 'brand-bosch.png', 'brand-siemens-detail.svg', 'brand-gaggia.svg'],
-    ['brand-philips.svg', 'brand-delonghi.png', 'brand-nivona.png', 'brand-krups.svg'],
-];
 ?>
 <section class="coffee-section coffee-brands" id="brands" aria-labelledby="brands-title">
     <div class="container coffee-brands__header d-flex flex-column align-items-center">
@@ -27,19 +23,26 @@ $rows = [
         </div>
     </div>
     <div class="coffee-brands__media">
-        <div class="coffee-brands__logos d-flex flex-column" aria-hidden="true">
-            <?php foreach ($rows as $row): ?>
-                <div class="coffee-brands__row d-flex align-items-center">
-                    <?php foreach ([...$row, ...$row] as $logo): ?>
-                        <img src="<?= e(coffee_asset('img/home/' . $logo)) ?>" width="262" height="54" alt="" loading="lazy">
-                    <?php endforeach; ?>
-                </div>
-            <?php endforeach; ?>
-        </div>
         <div class="tab-content">
             <?php foreach (array_keys($categories) as $key): ?>
-                <?php $imagePrefix = "img/home/brands/$key/brand-coffee-machine-1-"; ?>
+                <?php
+                $imagePrefix = "img/home/brands/$key/brand-coffee-machine-1-";
+                $rows = $props['rowsByCategory'][$key] ?? $props['defaultRows'];
+                ?>
                 <div class="tab-pane<?= $key === $firstCategory ? ' active' : '' ?>" role="tabpanel" id="brand-panel-<?= e($key) ?>" aria-labelledby="brand-tab-<?= e($key) ?>" tabindex="0">
+                    <div class="coffee-brands__logos d-flex flex-column" aria-hidden="true">
+                        <?php foreach (array_filter($rows) as $row): ?>
+                            <?php
+                            // Fill short rows before doubling the sequence for the animation.
+                            $row = array_merge(...array_fill(0, (int) ceil(4 / count($row)), $row));
+                            ?>
+                            <div class="coffee-brands__row d-flex align-items-center">
+                                <?php foreach ([...$row, ...$row] as $logo): ?>
+                                    <img src="<?= e(coffee_asset('img/home/' . $logo)) ?>" width="262" height="54" alt="" loading="lazy">
+                                <?php endforeach; ?>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
                     <picture>
                         <source media="(min-width: 992px)" srcset="<?= e(coffee_asset($imagePrefix . 'desktop.webp')) ?>" width="1880" height="1056">
                         <source media="(min-width: 768px)" srcset="<?= e(coffee_asset($imagePrefix . 'tablet.webp')) ?>" width="1440" height="808">

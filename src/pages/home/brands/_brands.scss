@@ -81,6 +81,7 @@
   }
 
   &__machine {
+    position: relative;
     display: block;
     width: calc(100% - 2 * #{nth($container-padding, 1)});
     height: auto;

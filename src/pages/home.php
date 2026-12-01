@@ -7,7 +7,7 @@ $contact = ['site' => $props['site'], 'csrf' => $props['csrf']];
 coffee_render('pages/home/hero/hero');
 coffee_render('pages/home/brand-strip/brand-strip', ['logos' => $data['logos']]);
 coffee_render('pages/home/service-types/service-types', ['cards' => $data['types']]);
-coffee_render('pages/home/brands/brands');
+coffee_render('pages/home/brands/brands', $data['brandTabs']);
 coffee_render('pages/home/repair-prices/repair-prices', ['repairs' => $data['repairs']]);
 coffee_render('pages/home/estimate/estimate', $contact);
 coffee_render('pages/home/process/process', [
