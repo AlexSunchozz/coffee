@@ -1,6 +1,7 @@
 <?php
 defined('COFFEE_PRIVATE') || exit;
 // Figma: 2:2059, 2:2141, 2:2223, 2:2305, 2:2387, 2:2476.
+// Logo rows: 65:393, 65:428, 61:277, 61:296.
 $categories = [
     'home' => 'Домашние',
     'office' => 'Для офиса',
@@ -27,18 +28,21 @@ $firstCategory = array_key_first($categories);
             <?php foreach (array_keys($categories) as $key): ?>
                 <?php
                 $imagePrefix = "img/home/brands/$key/brand-coffee-machine-1-";
-                $rows = $props['rowsByCategory'][$key] ?? $props['defaultRows'];
+                $rows = array_filter($props['rowsByCategory'][$key] ?? $props['defaultRows']);
+                $singleRow = count($rows) === 1;
                 ?>
                 <div class="tab-pane<?= $key === $firstCategory ? ' active' : '' ?>" role="tabpanel" id="brand-panel-<?= e($key) ?>" aria-labelledby="brand-tab-<?= e($key) ?>" tabindex="0">
-                    <div class="coffee-brands__logos d-flex flex-column" aria-hidden="true">
-                        <?php foreach (array_filter($rows) as $row): ?>
+                    <div class="coffee-brands__logos<?= $singleRow ? ' coffee-brands__logos--single' : '' ?> d-flex flex-column" aria-hidden="true">
+                        <?php foreach ($rows as $row): ?>
                             <?php
                             // Fill short rows before doubling the sequence for the animation.
-                            $row = array_merge(...array_fill(0, (int) ceil(4 / count($row)), $row));
+                            $row = array_merge(...array_fill(0, (int) ceil(8 / count($row)), $row));
                             ?>
                             <div class="coffee-brands__row d-flex align-items-center">
                                 <?php foreach ([...$row, ...$row] as $logo): ?>
-                                    <img src="<?= e(coffee_asset('img/home/' . $logo)) ?>" width="262" height="54" alt="" loading="lazy">
+                                    <span class="coffee-brands__logo d-flex align-items-center justify-content-center" data-brand-logo="<?= e($logo) ?>">
+                                        <img src="<?= e(coffee_asset('img/home/' . $logo)) ?>" alt="">
+                                    </span>
                                 <?php endforeach; ?>
                             </div>
                         <?php endforeach; ?>

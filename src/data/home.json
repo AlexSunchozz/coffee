@@ -35,10 +35,20 @@
       ["brand-philips.webp", "brand-delonghi.png", "brand-nivona.png", "brand-krups.svg"]
     ],
     "rowsByCategory": {
-      "home": null,
-      "office": null,
-      "cafe": null,
-      "grinders": null
+      "home": [
+      ["brand-saeco.svg", "brand-bosch.png", "brand-siemens-detail.svg", "brand-gaggia.webp"],
+      ["brand-philips.webp", "brand-delonghi.png", "brand-nivona.png", "brand-krups.svg"]
+    ],
+      "office": [
+      ["brand-saeco.svg", "brand-bosch.png", "brand-siemens-detail.svg", "brand-gaggia.webp"],
+      ["brand-philips.webp", "brand-delonghi.png", "brand-nivona.png", "brand-krups.svg"]
+    ],
+      "cafe": [
+      ["brand-quality.webp", "brand-fiamma.webp", "brand-wega.webp", "brand-elektra.webp", "brand-lasanmarco.webp"]
+    ],
+      "grinders": [
+        ["brand-ascaso.webp", "brand-compak.webp", "brand-obel.webp", "brand-casadio.webp", "brand-nuova.webp", "brand-mazzer.webp"]
+      ]
     }
   },
   "repairs": [

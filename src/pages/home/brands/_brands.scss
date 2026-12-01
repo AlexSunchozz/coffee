@@ -54,19 +54,37 @@
     position: relative;
   }
 
+  &__media .tab-pane.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__logos,
+  &__media picture {
+    grid-area: 1 / 1;
+  }
+
+  &__media picture {
+    align-self: end;
+  }
+
   &__media .tab-pane:focus-visible {
     outline-offset: -4px;
   }
 
   &__logos {
-    position: absolute;
-    inset: 0 0 auto;
+    --coffee-brand-row-height: 25px;
+    --coffee-brand-row-scale: calc(25 / 54);
+    --coffee-brand-cell-width: 120px;
+    --coffee-brand-row-gap: 16px;
+
     gap: 16px;
   }
 
   &__row {
     width: max-content;
-    gap: 16px;
+    gap: var(--coffee-brand-row-gap);
+    padding-inline-end: var(--coffee-brand-row-gap);
     animation: coffee-brand-strip-scroll 30s linear infinite;
   }
 
@@ -74,10 +92,64 @@
     animation-direction: reverse;
   }
 
-  &__row img {
-    width: 139px;
-    height: 25px;
-    object-fit: contain;
+  &__logo {
+    flex: none;
+    width: var(--coffee-brand-cell-width);
+    height: var(--coffee-brand-row-height);
+
+    img {
+      flex: none;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+  }
+
+  &__logos--single &__logo {
+    width: calc(var(--coffee-brand-single-cell-width, 262px) * var(--coffee-brand-row-scale));
+  }
+
+  // Desktop cell and image widths from 65:393, 65:428, 61:277 and 61:296.
+  @each $file, $cell, $image in (
+    ('saeco.svg', null, 262px),
+    ('bosch.png', null, 229px),
+    ('siemens-detail.svg', null, 279px),
+    ('gaggia.webp', null, 262px),
+    ('philips.webp', null, 273px),
+    ('delonghi.png', null, 169px),
+    ('nivona.png', null, 201px),
+    ('krups.svg', null, 230px),
+    ('quality.webp', 206px, 206px),
+    ('fiamma.webp', 191px, 191px),
+    ('wega.webp', 144px, 144px),
+    ('elektra.webp', 262px, 262px),
+    ('lasanmarco.webp', 369px, 369px),
+    ('ascaso.webp', 257px, 257px),
+    ('compak.webp', 265px, 265px),
+    ('obel.webp', 133px, 142px),
+    ('casadio.webp', 250px, 254px),
+    ('nuova.webp', 209px, 209px),
+    ('mazzer.webp', 69px, 100px)
+  ) {
+    &__logo[data-brand-logo='brand-#{$file}'] {
+      @if $cell {
+        --coffee-brand-single-cell-width: #{$cell};
+      }
+
+      img {
+        width: calc(#{$image} * var(--coffee-brand-row-scale));
+        max-width: none;
+        height: auto;
+      }
+    }
+  }
+
+  &__logo[data-brand-logo='brand-casadio.webp'] {
+    overflow: hidden;
+  }
+
+  &__logo[data-brand-logo='brand-casadio.webp'] img {
+    transform: translateX(calc(6.5px * var(--coffee-brand-row-scale)));
   }
 
   &__machine {
@@ -100,7 +172,11 @@
   @include media-breakpoint-up(sm) {
     &__tabs { gap: 5px; }
     &__tab { min-height: 29px; }
-    &__row img { height: 37px; }
+    &__logos {
+      --coffee-brand-row-height: 37px;
+      --coffee-brand-row-scale: calc(37 / 54);
+      --coffee-brand-cell-width: 180px;
+    }
   }
 
   @include media-breakpoint-up(md) {
@@ -119,9 +195,16 @@
       map-get($colors, panel);
 
     &__header { gap: 32px; padding-top: 60px; }
-    &__logos { top: 47px; gap: 30px; }
-    &__row { gap: 83px; }
-    &__row img { width: 262px; height: 54px; }
+    &__logos {
+      --coffee-brand-row-height: 54px;
+      --coffee-brand-row-scale: 1;
+      --coffee-brand-cell-width: 262px;
+      --coffee-brand-row-gap: 83px;
+
+      padding-top: 47px;
+      gap: 30px;
+    }
+    &__logos--single { --coffee-brand-row-gap: 60px; }
     &__machine { width: min(100%, 940px); }
   }
 
