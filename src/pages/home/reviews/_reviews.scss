@@ -1,4 +1,7 @@
 .coffee-reviews {
+  --coffee-reviews-card-width: 328px;
+  --coffee-reviews-gap: 8px;
+
   padding-bottom: $section-space-mobile;
 
   &__inner {
@@ -12,23 +15,24 @@
     margin-bottom: 8px;
   }
 
-  &__list {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(100%, 328px);
-    gap: 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+  &__track.swiper {
+    min-width: 0;
+    margin-inline: 0;
+
+    &:not(.swiper-initialized) {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+
+      .coffee-review-card { scroll-snap-align: start; }
+    }
   }
 
-  @media (any-pointer: fine) {
-    &__list { cursor: grab; }
-  }
+  &__list > .coffee-review-card {
+    width: min(100%, var(--coffee-reviews-card-width));
+    height: auto;
 
-  &__list.is-dragging {
-    cursor: grabbing;
-    scroll-snap-type: none;
+    &:not(:last-child) { margin-inline-end: var(--coffee-reviews-gap); }
   }
 
   &__controls { gap: 10px; }
@@ -51,23 +55,25 @@
   }
 
   @include media-breakpoint-down(md) {
-    &__list { @include scroll-track-edges(nth($container-padding, 1)); }
+    &__track.swiper { @include scroll-track-edges(nth($container-padding, 1)); }
   }
 
   @include media-breakpoint-only(md) {
-    &__list { @include scroll-track-edges(nth($container-padding, 2)); }
+    &__track.swiper { @include scroll-track-edges(nth($container-padding, 2)); }
   }
 
   @include media-breakpoint-up(lg) {
+    --coffee-reviews-card-width: 329px;
+    --coffee-reviews-gap: 16px;
+
     padding-block: $section-space-desktop;
 
     &__inner { row-gap: 24px; }
     &__inner > .coffee-section-heading { margin-bottom: 18px; }
-    &__list { grid-auto-columns: 329px; gap: 16px; }
   }
 
   @include media-breakpoint-between(lg, xxl) {
-    &__list { @include scroll-track-edges(nth($container-padding, 3)); }
+    &__track.swiper { @include scroll-track-edges(nth($container-padding, 3)); }
   }
 
   @include media-breakpoint-up(xxl) {
@@ -79,7 +85,7 @@
     }
 
     &__inner > .coffee-section-heading { margin-bottom: 0; }
-    &__list { grid-area: 1 / 2 / span 2; }
+    &__track { grid-area: 1 / 2 / span 2; }
     &__controls { grid-area: 2 / 1; }
   }
 }
@@ -92,7 +98,6 @@
   border-radius: 15px;
   color: #1d1d1d;
   background: map-get($colors, surface);
-  scroll-snap-align: start;
 
   > div { gap: 10px; }
 

@@ -1,4 +1,4 @@
-import { Modal, Offcanvas } from './vendors.js';
+import { Modal, Offcanvas, Swiper, SwiperModules } from './vendors.js';
 
 function initMenu() {
   const menu = document.querySelector('#site-menu');
@@ -61,62 +61,55 @@ function initQuickEstimate() {
 
 function initReviews() {
   const reviews = document.querySelector('[data-coffee-reviews]');
-  if (!reviews) return;
+  if (!reviews || !Swiper) return;
 
   const track = reviews.querySelector('[data-coffee-reviews-track]');
   const previous = reviews.querySelector('[data-coffee-reviews-prev]');
   const next = reviews.querySelector('[data-coffee-reviews-next]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let drag = null;
+  const speed = () => (reducedMotion.matches ? 0 : 300);
+  let resizeDuringTransition = false;
+  const swiper = new Swiper(track, {
+    modules: [SwiperModules.Navigation, SwiperModules.A11y],
+    slidesPerView: 'auto',
+    grabCursor: true,
+    speed: speed(),
+    preventInteractionOnTransition: true,
+    navigation: { prevEl: previous, nextEl: next },
+    a11y: {
+      prevSlideMessage: previous.getAttribute('aria-label'),
+      nextSlideMessage: next.getAttribute('aria-label'),
+      firstSlideMessage: 'Первый отзыв',
+      lastSlideMessage: 'Последний отзыв',
+      slideRole: 'listitem',
+      slideLabelMessage: '',
+    },
+    on: {
+      resize(swiper) {
+        resizeDuringTransition = swiper.animating;
+      },
+      transitionEnd(swiper) {
+        if (!resizeDuringTransition) return;
 
-  const updateButtons = () => {
-    previous.setAttribute('aria-disabled', String(track.scrollLeft <= 1));
-    next.setAttribute('aria-disabled', String(track.scrollLeft + track.clientWidth >= track.scrollWidth - 1));
-  };
-  const move = (direction) => {
-    const button = direction < 0 ? previous : next;
-    if (button.getAttribute('aria-disabled') === 'true') return;
+        // Transition locking also blocks Swiper's resize-time repositioning.
+        resizeDuringTransition = false;
+        swiper.update();
+      },
+    },
+  });
 
-    const first = track.firstElementChild;
-    const second = first?.nextElementSibling;
-    if (!second) return;
+  reducedMotion.addEventListener('change', () => {
+    swiper.params.speed = speed();
+  });
 
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    track.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-  };
-
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-
-  track.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
+  track.addEventListener('keydown', (event) => {
+    if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
     event.preventDefault();
-    track.focus({ preventScroll: true });
-    drag = { pointerId: event.pointerId, x: event.clientX, scrollLeft: track.scrollLeft };
-    track.setPointerCapture(event.pointerId);
+    if (event.key === 'ArrowLeft') swiper.slidePrev();
+    else swiper.slideNext();
   });
-
-  track.addEventListener('pointermove', (event) => {
-    if (drag?.pointerId !== event.pointerId) return;
-
-    const delta = drag.x - event.clientX;
-    if (Math.abs(delta) < 5 && !track.classList.contains('is-dragging')) return;
-
-    track.classList.add('is-dragging');
-    track.scrollLeft = drag.scrollLeft + delta;
-  });
-
-  track.addEventListener('lostpointercapture', (event) => {
-    if (drag?.pointerId !== event.pointerId) return;
-
-    drag = null;
-    track.classList.remove('is-dragging');
-  });
-
-  track.addEventListener('scroll', updateButtons, { passive: true });
-  new ResizeObserver(updateButtons).observe(track);
-  updateButtons();
 }
 
 export default function initHome() {

@@ -10,21 +10,23 @@ defined('COFFEE_PRIVATE') || exit;
             'accent' => 'домашние и корпоративные кофемашины',
             'left' => true,
         ]); ?>
-        <ul class="coffee-reviews__list list-unstyled mb-0" id="reviews-list" tabindex="0" aria-label="Отзывы о ремонте" data-coffee-reviews-track>
-            <?php foreach ($props['reviews'] as $review): ?>
-                <li class="coffee-review-card d-flex flex-column">
-                    <div class="d-flex flex-wrap">
-                        <span class="coffee-review-card__label coffee-review-caption"><?= e($review['name']) ?></span>
-                        <?php if (!empty($review['example'])): ?>
-                            <span class="coffee-review-card__label coffee-review-caption">Пример отзыва</span>
-                        <?php else: ?>
-                            <time class="coffee-review-card__label coffee-review-caption" datetime="<?= e($review['iso']) ?>"><?= e($review['date']) ?></time>
-                        <?php endif; ?>
-                    </div>
-                    <blockquote class="coffee-card-copy mb-0"><?= e($review['copy']) ?></blockquote>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <div class="coffee-reviews__track swiper" tabindex="0" role="group" aria-label="Отзывы о ремонте" data-coffee-reviews-track>
+            <ul class="coffee-reviews__list swiper-wrapper list-unstyled mb-0" id="reviews-list" role="list">
+                <?php foreach ($props['reviews'] as $review): ?>
+                    <li class="coffee-review-card swiper-slide d-flex flex-column">
+                        <div class="d-flex flex-wrap">
+                            <span class="coffee-review-card__label coffee-review-caption"><?= e($review['name']) ?></span>
+                            <?php if (!empty($review['example'])): ?>
+                                <span class="coffee-review-card__label coffee-review-caption">Пример отзыва</span>
+                            <?php else: ?>
+                                <time class="coffee-review-card__label coffee-review-caption" datetime="<?= e($review['iso']) ?>"><?= e($review['date']) ?></time>
+                            <?php endif; ?>
+                        </div>
+                        <blockquote class="coffee-card-copy mb-0"><?= e($review['copy']) ?></blockquote>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
         <div class="coffee-reviews__controls d-flex">
             <button class="coffee-reviews__arrow d-flex align-items-center justify-content-center" type="button" aria-controls="reviews-list" aria-label="Предыдущий отзыв" aria-disabled="true" data-coffee-reviews-prev>
                 <img src="<?= e(coffee_asset('img/home/review-arrow.svg')) ?>" width="19" height="19" alt="">
